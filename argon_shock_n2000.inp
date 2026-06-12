@@ -1,0 +1,85 @@
+# Argon M=5.03 normal shock — PeleC 1D-in-2D setup
+# Matches SPLAY argon_shock_ppm_navier_stokes.yml (fine, n=2000)
+# Units: CGS throughout (cm, g, dyne/cm^2, erg, s)
+
+max_step  = 1000000
+stop_time = 2.3352e-9  # s
+
+# ---- DOMAIN ---------------------------------------------------------------
+# 7.600403652 um = 7.600403652e-4 cm; shock at x=3um=3e-4 cm
+geometry.is_periodic = 0 1
+geometry.coord_sys   = 0
+geometry.prob_lo     = 0.0  0.0
+geometry.prob_hi     = 7.600403652e-4  7.600403652e-7  # cm (y is 2 cells × dx)
+
+# n=2000 in x, 2 in y  (dx = 3.8002e-7 cm = 3.8 nm; y is dummy periodic dim)
+amr.n_cell           = 2000  2
+
+# ---- BOUNDARY CONDITIONS --------------------------------------------------
+# x: Hard (left=inflow post-shock, bcnormal sets state) / FOExtrap (right=outflow)
+# y: periodic (geometry.is_periodic = 0 1 handles y)
+pelec.lo_bc = "Hard"     "Interior"
+pelec.hi_bc = "FOExtrap" "Interior"
+
+# ---- PHYSICS --------------------------------------------------------------
+pelec.do_hydro     = 1
+pelec.do_react     = 0
+pelec.diffuse_vel  = 1   # enable viscous stress
+pelec.diffuse_temp = 1   # enable heat conduction
+pelec.diffuse_spec = 0   # no species diffusion (single species)
+
+# ---- NUMERICS: match SPLAY exactly ----------------------------------------
+pelec.ppm_type      = 1  # PPM (0=PLM)
+pelec.use_flattening = 0  # CRITICAL: disable CW84 flattening (else 1st-order at shock)
+
+# ---- TIME STEPPING --------------------------------------------------------
+pelec.cfl         = 0.1   # match SPLAY CFL
+pelec.fixed_dt    = 1.789e-13  # convective CFL dt: matches SPLAY (bypasses parabolic estimate)
+pelec.init_shrink = 0.1
+pelec.change_max  = 1.05
+pelec.dt_cutoff   = 1.e-25
+
+# ---- EOS ------------------------------------------------------------------
+eos.gamma = 1.6666666666667  # 5/3 for monatomic argon
+# AIRMW must be set to 39.948 at compile time in PhysicsConstants.H
+
+# ---- TRANSPORT (ConstTransport base, overridden by power-law in prob.H) ---
+# These placeholder values are overridden by problem_modify_transport_coeffs.
+transport.const_viscosity     = 2.5e-4  # g/(cm·s), ~argon at 300 K
+transport.const_conductivity  = 2.0e2   # erg/(cm·s·K)
+transport.const_bulk_viscosity = 0.0
+transport.const_diffusivity   = 0.0
+
+# ---- OUTPUT ---------------------------------------------------------------
+amr.v            = 1
+pelec.v          = 1
+pelec.sum_interval = 1
+
+amr.max_level       = 0   # no AMR — uniform grid
+amr.blocking_factor = 2
+amr.max_grid_size   = 128  # ~16 boxes for 16 MPI processes
+
+amr.checkpoint_files_output = 0
+amr.check_file = chk
+amr.check_int  = 100000
+
+amr.plot_files_output = 1
+amr.plot_file  = plt
+amr.plot_int   = 5000
+amr.plot_vars  = density Temp
+amr.derive_plot_vars = x_velocity pressure
+
+# ---- PROBLEM PARAMETERS ---------------------------------------------------
+# Argon M=5.03 normal shock (lab frame, shock moves right)
+# Left  = post-shock: p=1.5688e8 dyne/cm^2, T=2632.25 K, u=116890 cm/s
+# Right = pre-shock:  p=5.0e6   dyne/cm^2,  T=300 K,     u=0
+prob.p_l    = 1.56880625e8   # dyne/cm^2
+prob.T_l    = 2632.24759509  # K
+prob.u_l    = 116890.0       # cm/s
+prob.rho_l  = 0.028635       # g/cm^3
+prob.p_r    = 5.0e6          # dyne/cm^2
+prob.T_r    = 300.0          # K
+prob.u_r    = 0.0            # cm/s
+prob.rho_r  = 0.008008       # g/cm^3
+prob.x_shock = 3.0e-4        # cm  (= 3 um)
+prob.delta   = 5.0e-6        # cm  (= 50 nm tanh half-width)

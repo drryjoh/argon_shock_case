@@ -1,0 +1,180 @@
+===============================================================================
+ PeleC Job Information
+===============================================================================
+job name: 
+
+inputs file: argon_shock_n2000.inp
+
+number of MPI processes: 8
+
+CPU time used since start of simulation (CPU-hours): 0.12683
+
+===============================================================================
+ Plotfile Information
+===============================================================================
+output data / time: Jun 12 2026 00:48:42
+output dir:         /Users/rfj2c/repos/pelec_argon_shock/pelec_argon_case
+
+
+===============================================================================
+ Build Information
+===============================================================================
+build date:    2026-06-12 00:45:14.654190
+build machine: Darwin vpn215019.nrl.navy.mil 24.6.0 Darwin Kernel Version 24.6.0: Mon Aug 11 21:16:05 PDT 2025; root:xnu-11417.140.69.701.11~1/RELEASE_X86_64 x86_64
+build dir:     /Users/rfj2c/repos/pelec_argon_shock/pelec_argon_case
+AMReX dir:     /Users/rfj2c/repos/pelec_argon_shock/PeleC/Submodules/PelePhysics/Submodules/amrex
+
+COMP:          gnu
+COMP version:  16.0.0
+FCOMP:         
+FCOMP version: 
+
+CHEMISTRY: Null
+
+PeleC       git hash: v1.0.0-10-g11fcefa-dirty
+AMReX       git hash: ff4721186-dirty
+PelePhysics git hash: 9a21bed1-dirty
+SUNDIALS    git hash: 0eff39663
+
+
+===============================================================================
+ Grid Information
+===============================================================================
+ level: 0
+   number of boxes = 16
+   maximum zones   = 2000 2 
+
+ Boundary conditions
+   -x: Hard
+   +x: FOExtrap
+   -y: Interior
+   +y: Interior
+
+
+===============================================================================
+ Species Information
+===============================================================================
+ index                         name              A              Z
+--------------------------------------------------------------------------------
+
+
+===============================================================================
+ Inputs File Parameters
+===============================================================================
+DistributionMapping.verbose = 0
+amr.blocking_factor = 2
+amr.check_file = chk
+amr.check_input = true
+amr.check_int = 100000
+amr.check_per = -1.0
+amr.checkpoint_files_output = 0
+amr.checkpoint_nfiles = 64
+amr.checkpoint_on_restart = false
+amr.compute_new_dt_on_regrid = false
+amr.derive_plot_vars = x_velocity pressure
+amr.file_name_digits = 5
+amr.force_regrid_level_zero = false
+amr.grid_eff = 0.69999999999999996
+amr.max_grid_iterations = 4
+amr.max_grid_size = 128
+amr.max_level = 0
+amr.message_int = 10
+amr.n_cell = 2000 2
+amr.n_proper = 1
+amr.plot_file = plt
+amr.plot_files_output = 1
+amr.plot_int = 5000
+amr.plot_log_per = -1.0
+amr.plot_max_level = 0
+amr.plot_nfiles = 64
+amr.plot_per = -1.0
+amr.plot_vars = density Temp
+amr.plotfile_on_restart = false
+amr.refine_grid_layout = true
+amr.regrid_on_restart = false
+amr.small_plot_file = "smallplt"
+amr.small_plot_int = -1
+amr.small_plot_log_per = -1.0
+amr.small_plot_per = -1.0
+amr.subcycling_mode = "Auto"
+amr.v = 1
+amr.write_plotfile_with_checkpoint = true
+amrex.abort_on_out_of_gpu_memory = false
+amrex.abort_on_unused_inputs = false
+amrex.async_out = false
+amrex.async_out_nfiles = 64
+amrex.fpe_trap_invalid = false
+amrex.fpe_trap_overflow = false
+amrex.fpe_trap_zero = false
+amrex.handle_sigabrt = true
+amrex.handle_sigfpe = true
+amrex.handle_sigill = true
+amrex.handle_sigint = true
+amrex.handle_sigsegv = true
+amrex.handle_sigterm = false
+amrex.init_snan = false
+amrex.mf.alloc_single_chunk = false
+amrex.signal_handling = true
+amrex.the_arena_defragmentation = true
+amrex.the_arena_init_size = 8388608
+amrex.the_arena_is_managed = false
+amrex.the_arena_release_threshold = 9223372036854775807
+amrex.the_comms_arena_defragmentation = true
+amrex.the_comms_arena_init_size = 8388608
+amrex.the_comms_arena_release_threshold = 9223372036854775807
+amrex.the_device_arena_defragmentation = true
+amrex.the_device_arena_init_size = 8388608
+amrex.the_device_arena_release_threshold = 9223372036854775807
+amrex.the_managed_arena_defragmentation = true
+amrex.the_managed_arena_init_size = 8388608
+amrex.the_managed_arena_release_threshold = 9223372036854775807
+amrex.the_pinned_arena_defragmentation = true
+amrex.the_pinned_arena_init_size = 8388608
+amrex.the_pinned_arena_release_threshold = 9223372036854775807
+amrex.throw_exception = false
+amrex.use_gpu_aware_mpi = false
+amrex.vector_growth_factor = 1.5
+amrex.verbose = 1
+eb2.extend_domain_face = true
+eb2.geom_type = "all_regular"
+eb2.max_grid_size = 64
+eb2.num_coarsen_opt = 0
+eos.gamma(nvals = 1)  :: [1.6666666666667]
+fabarray.comm_tile_size = 1024000 1024000
+fabarray.mfiter_tile_size = 1024000 1024000
+geometry.coord_sys = 0
+geometry.is_periodic = 0 1
+geometry.prob_hi = 7.600403652e-4 7.600403652e-7
+geometry.prob_lo = 0.0 0.0
+max_step = 1000000
+pelec.cfl = 0.1
+pelec.change_max = 1.05
+pelec.diffuse_spec = 0
+pelec.diffuse_temp = 1
+pelec.diffuse_vel = 1
+pelec.do_hydro = 1
+pelec.do_react = 0
+pelec.dt_cutoff = 1.e-25
+pelec.fixed_dt = 1.789e-13
+pelec.hi_bc = "FOExtrap" "Interior"
+pelec.init_shrink = 0.1
+pelec.lo_bc = "Hard" "Interior"
+pelec.ppm_type = 1
+pelec.sum_interval = 1
+pelec.use_flattening = 0
+pelec.v = 1
+prob.T_l = 2632.24759509
+prob.T_r = 300.0
+prob.delta = 5.0e-6
+prob.p_l = 1.56880625e8
+prob.p_r = 5.0e6
+prob.rho_l = 0.028635
+prob.rho_r = 0.008008
+prob.u_l = 116890.0
+prob.u_r = 0.0
+prob.x_shock = 3.0e-4
+stop_time = 2.3352e-9
+transport.const_bulk_viscosity = 0.0
+transport.const_conductivity = 2.0e2
+transport.const_diffusivity = 0.0
+transport.const_viscosity = 2.5e-4
